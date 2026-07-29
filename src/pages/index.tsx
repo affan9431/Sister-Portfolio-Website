@@ -1,101 +1,149 @@
 import Container from "@/components/Container";
-import { useEffect, useRef, Suspense, useState } from "react";
-import styles from "@/styles/Home.module.css";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
-  ChevronRight,
-  Code2,
-  Frame,
-  SearchCheck,
-  Eye,
-  MonitorSmartphone,
-} from "lucide-react";
+  type CarouselApi
+} from "@/components/ui/carousel";
+import { cn, scrollTo } from "@/lib/utils";
+import styles from "@/styles/Home.module.css";
 import { TriangleDownIcon } from "@radix-ui/react-icons";
 import Spline from "@splinetool/react-spline";
-import Link from "next/link";
-import { cn, scrollTo } from "@/lib/utils";
-import Image from "next/image";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel";
-import VanillaTilt from "vanilla-tilt";
 import { motion } from "framer-motion";
+import {
+  ChevronRight,
+  FileImage,
+  Image as ImageIcon,
+  LayoutTemplate,
+  Package,
+  PenTool,
+  Youtube,
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Suspense, useEffect, useRef, useState } from "react";
+import VanillaTilt from "vanilla-tilt";
 
 const aboutStats = [
-  { label: "Years of experience", value: "3+" },
-  { label: "Technologies mastered", value: "5+" },
-  { label: "Companies worked with", value: "15+" },
+  { label: "Years of experience", value: "1+" },
 ];
+
 
 const projects = [
   {
-    title: "Unqueue",
-    description: "E-commerce platform for selling digital products",
-    image: "/assets/unqueue.webm",
-    href: "https://unqueue.shop/",
-  },
-  {
-    title: "InfiniteVPS",
-    description: "High performance VPS hosting solution",
-    image: "/assets/infinitevps.webm",
+    title: "Strawberry Milk Packaging",
+    description:
+      "A vibrant and refreshing packaging design created to showcase the sweetness and freshness of strawberry milk while enhancing shelf appeal.",
+    image: "/images/GD-1.jpeg",
     href: "#",
   },
   {
-    title: "TranslateBot",
-    description: "Powerful Multilingual Translation Bot for Discord",
-    image: "/assets/translate_bot.webm",
-    href: "https://translatebot.app/",
+    title: "Natural Collagen Cream Packaging",
+    description:
+      "Elegant skincare packaging designed with a clean and premium aesthetic to communicate quality, beauty, and trust.",
+    image: "/images/GD-2.jpeg",
+    href: "#",
   },
   {
-    title: "Wrona",
-    description: "Robotics-focused technology company",
-    image: "/assets/wrona.jpeg",
-    href: "https://www.wrona.com/",
+    title: "Pear Juice Packaging",
+    description:
+      "Fresh and colorful juice packaging that highlights natural ingredients and creates a healthy, appealing brand image.",
+    image: "/images/GD-4.jpeg",
+    href: "#",
   },
   {
-    title: "This website",
-    description: "My personal website",
-    image: "/assets/portfolio.webm",
-    href: "https://github.com/wendoj/portfolio",
+    title: "Meat Masala Powder Packaging",
+    description:
+      "Bold and eye-catching spice packaging designed to emphasize rich flavors while standing out on retail shelves.",
+    image: "/images/GD-5.jpeg",
+    href: "#",
+  },
+  {
+    title: "Choco Milk Cream Packaging",
+    description:
+      "Premium chocolate milk cream packaging featuring rich colors and modern branding for an irresistible product presentation.",
+    image: "/images/GD-3.jpeg",
+    href: "#",
+  },
+  {
+    title: "Banana Chips Packaging",
+    description:
+      "Creative snack packaging designed to reflect freshness, crunch, and quality while attracting customers at first glance.",
+    image: "/images/GD-6.jpeg",
+    href: "#",
+  },
+  {
+    title: "Premium Raisin Packaging",
+    description:
+      "Sophisticated packaging concept developed to showcase premium raisins with a clean, elegant, and trustworthy visual identity.",
+    image: "/images/GD-7.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/GD-8.jpeg",
+    href: "#",
+  },
+  {
+    title: "Diamond Heart Logo",
+    description:
+      "A minimalist logo combining elegance and symbolism to create a memorable and timeless brand identity.",
+    image: "/images/LOGO-2.jpeg",
+    href: "#",
+  },
+  {
+    title: "Qasida Tech Studio Logo",
+    description:
+      "A modern technology-inspired logo crafted with clean typography and a professional visual identity for a creative digital brand.",
+    image: "/images/LOGO-1.jpeg",
+    href: "#",
+  },
+  {
+    title: "Grouthre Logo",
+    description:
+      "A distinctive and modern logo designed to represent innovation, growth, and a strong, recognizable brand presence.",
+    image: "/images/LOGO-3.jpeg",
+    href: "#",
   },
 ];
 
 const services = [
   {
-    service: "Frontend Development",
+    service: "Logo Design",
     description:
-      "Creating stellar user interfaces and web experiences using the latest technologies.",
-    icon: Code2,
+      "Crafting unique and memorable logos that capture your brand's identity and leave a lasting impression.",
+    icon: PenTool,
   },
   {
-    service: "UX Design",
+    service: "Social Media Design",
     description:
-      "Building intuitive, user-centric designs that drive engagement and conversion.",
-    icon: Frame,
+      "Designing engaging social media posts, banners, and promotional graphics that boost your online presence.",
+    icon: ImageIcon,
   },
   {
-    service: "SEO Optimization",
+    service: "Poster & Print Design",
     description:
-      "Enhancing your website's visibility in search engines for increased organic traffic.",
-    icon: SearchCheck,
+      "Creating eye-catching posters, flyers, brochures, and other print materials for marketing and events.",
+    icon: FileImage,
   },
   {
-    service: "Responsive Design",
+    service: "Package Design",
     description:
-      "Designing websites that look and perform equally well on all devices and screen sizes.",
-    icon: MonitorSmartphone,
+      "Designing attractive and functional product packaging that enhances your brand and grabs customer attention.",
+    icon: Package,
   },
   {
-    service: "Backend Development",
+    service: "YouTube Thumbnail Design",
     description:
-      "Developing robust, scalable server-side logic for a wide range of web applications.",
-    icon: Eye,
+      "Creating bold, click-worthy YouTube thumbnails that increase visibility and improve click-through rates.",
+    icon: Youtube,
+  },
+  {
+    service: "Canva Design",
+    description:
+      "Designing professional presentations, templates, marketing materials, and social media assets using Canva.",
+    icon: LayoutTemplate,
   },
 ];
 
@@ -190,9 +238,7 @@ export default function Home() {
               data-scroll-speed=".09"
               className="flex flex-row items-center space-x-1.5"
             >
-              <span className={styles.pill}>next.js</span>
-              <span className={styles.pill}>tailwindcss</span>
-              <span className={styles.pill}>typescript</span>
+              <span className={styles.pill}>Canva</span>
             </div>
             <div>
               <h1
@@ -206,7 +252,7 @@ export default function Home() {
                   <br />
                 </span>
                 <span className="clash-grotesk text-gradient text-6xl 2xl:text-8xl">
-                  WendoJ.
+                  Insha.
                 </span>
               </h1>
               <p
@@ -215,8 +261,8 @@ export default function Home() {
                 data-scroll-speed=".06"
                 className="mt-1 max-w-lg tracking-tight text-muted-foreground 2xl:text-xl"
               >
-                An experienced full-stack website developer with a passion for
-                crafting unique digital experiences.
+                A creative graphic designer with a passion for crafting visually compelling and memorable brand experiences.
+
               </p>
             </div>
             <span
@@ -268,21 +314,17 @@ export default function Home() {
             data-scroll-position="top"
             className="my-14 flex max-w-6xl flex-col justify-start space-y-10"
           >
-            <h2 className="py-16  pb-2 text-3xl font-light leading-normal tracking-tighter text-foreground xl:text-[40px]">
-              I&apos;m an experienced full-stack developer proficient in{" "}
-              <Link
-                href="https://create.t3.gg/"
-                target="_blank"
-                className="underline"
-              >
-                TypeScript, Tailwind, and Next.js
-              </Link>{" "}
-              since 2021. My experience spans from startups to mid-sized
-              companies, where I&apos;ve been instrumental in the entire product
-              design process; from ideation and wireframing, through
-              prototyping, to the delivery of the final product, all while
-              efficiently collaborating with cross-functional teams.
-            </h2>
+            
+            <h2 className="py-16 pb-2 text-3xl font-light leading-normal tracking-tighter text-foreground xl:text-[40px]">
+  I&apos;m a creative graphic designer passionate about transforming ideas into visually compelling designs. My expertise includes{" "}
+  <Link
+    href="#"
+    className="underline"
+  >
+    Logo Design, Poster Design, Social Media Posts, Canva Design, Package Design, and YouTube Thumbnails
+  </Link>. I focus on creating clean, impactful, and brand-focused visuals that help businesses stand out. From concept development and creative brainstorming to delivering polished final designs, I enjoy collaborating with clients to bring their vision to life.
+</h2>
+
             <div className="grid grid-cols-2 gap-8 xl:grid-cols-3">
               {aboutStats.map((stat) => (
                 <div
@@ -301,85 +343,84 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Projects */}
-        <section id="projects" data-scroll-section>
-          {/* Gradient */}
-          <div className="relative isolate -z-10">
-            <div
-              className="absolute inset-x-0 -top-40 transform-gpu overflow-hidden blur-[100px] sm:-top-80 lg:-top-60"
-              aria-hidden="true"
-            >
-              <div
-                className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-primary via-primary to-secondary opacity-10 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
-                style={{
-                  clipPath:
-                    "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
-                }}
-              />
-            </div>
-          </div>
-          <div data-scroll data-scroll-speed=".4" className="my-64">
-            <span className="text-gradient clash-grotesk text-sm font-semibold tracking-tighter">
-              ✨ Projects
-            </span>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight tracking-tighter xl:text-6xl">
-              Streamlined digital experiences.
-            </h2>
-            <p className="mt-1.5 text-base tracking-tight text-muted-foreground xl:text-lg">
-              I&apos;ve worked on a variety of projects, from small websites to
-              large-scale web applications. Here are some of my favorites:
-            </p>
+       {/* Projects */}
+<section id="projects" data-scroll-section>
+  {/* Gradient */}
+  <div className="relative isolate -z-10">
+    <div
+      className="absolute inset-x-0 -top-40 transform-gpu overflow-hidden blur-[100px] sm:-top-80 lg:-top-60"
+      aria-hidden="true"
+    >
+      <div
+        className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-primary via-primary to-secondary opacity-10 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
+        style={{
+          clipPath:
+            "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
+        }}
+      />
+    </div>
+  </div>
 
-            {/* Carousel */}
-            <div className="mt-14">
-              <Carousel setApi={setCarouselApi} className="w-full">
-                <CarouselContent>
-                  {projects.map((project) => (
-                    <CarouselItem key={project.title} className="md:basis-1/2">
-                      <Card id="tilt">
-                        <CardHeader className="p-0">
-                          <Link href={project.href} target="_blank" passHref>
-                            {project.image.endsWith(".webm") ? (
-                              <video
-                                src={project.image}
-                                autoPlay
-                                loop
-                                muted
-                                className="aspect-video h-full w-full rounded-t-md bg-primary object-cover"
-                              />
-                            ) : (
-                              <Image
-                                src={project.image}
-                                alt={project.title}
-                                width={600}
-                                height={300}
-                                quality={100}
-                                className="aspect-video h-full w-full rounded-t-md bg-primary object-cover"
-                              />
-                            )}
-                          </Link>
-                        </CardHeader>
-                        <CardContent className="absolute bottom-0 w-full bg-background/50 backdrop-blur">
-                          <CardTitle className="border-t border-white/5 p-4 text-base font-normal tracking-tighter">
-                            {project.description}
-                          </CardTitle>
-                        </CardContent>
-                      </Card>
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
-              </Carousel>
-              <div className="py-2 text-center text-sm text-muted-foreground">
-                <span className="font-semibold">
-                  {current} / {count}
-                </span>{" "}
-                projects
-              </div>
+  <div data-scroll data-scroll-speed=".4" className="my-64">
+    <span className="text-gradient clash-grotesk text-sm font-semibold tracking-tighter">
+      ✨ Projects
+    </span>
+
+    <h2 className="mt-3 text-4xl font-semibold tracking-tight xl:text-6xl">
+      Creative visual solutions.
+    </h2>
+
+    <p className="mt-1.5 max-w-3xl text-base tracking-tight text-muted-foreground xl:text-lg">
+      I&apos;ve worked on a wide range of creative projects, from logo designs and
+      social media graphics to posters, packaging, and YouTube thumbnails.
+      Here are some of my favorite creations.
+    </p>
+
+    {/* Projects Grid */}
+    <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <Card
+          key={project.title}
+          id="tilt"
+          className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur transition-all duration-300 hover:-translate-y-2 hover:border-primary/40 hover:shadow-2xl"
+        >
+          <Link href={project.href} target="_blank">
+            <div className="overflow-hidden">
+              {project.image.endsWith(".webm") ? (
+                <video
+                  src={project.image}
+                  autoPlay
+                  loop
+                  muted
+                  className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  width={600}
+                  height={800}
+                  quality={100}
+                  className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              )}
             </div>
-          </div>
-        </section>
+          </Link>
+
+          <CardContent className="space-y-2 p-6">
+            <h3 className="text-xl font-semibold tracking-tight">
+              {project.title}
+            </h3>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {project.description}
+            </p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>
 
         {/* Services */}
         <section id="services" data-scroll-section>
@@ -446,7 +487,7 @@ export default function Home() {
               I&apos;m currently available for freelance work and open to
               discussing new projects.
             </p>
-            <Link href="mailto:wendoj@proton.me" passHref>
+            <Link href="mailto:inshasayeed0786@gmail.com" passHref>
               <Button className="mt-6">Get in touch</Button>
             </Link>
           </div>
