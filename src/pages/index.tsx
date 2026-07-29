@@ -33,56 +33,140 @@ const projects = [
     title: "Strawberry Milk Packaging",
     description:
       "A vibrant and refreshing packaging design created to showcase the sweetness and freshness of strawberry milk while enhancing shelf appeal.",
-    image: "/images/GD-1.jpeg",
+    image: "/images/NEW_GD_1.jpeg",
     href: "#",
   },
   {
     title: "Natural Collagen Cream Packaging",
     description:
       "Elegant skincare packaging designed with a clean and premium aesthetic to communicate quality, beauty, and trust.",
-    image: "/images/GD-2.jpeg",
+    image: "/images/NEW_GD_2.jpeg",
     href: "#",
   },
   {
     title: "Pear Juice Packaging",
     description:
       "Fresh and colorful juice packaging that highlights natural ingredients and creates a healthy, appealing brand image.",
-    image: "/images/GD-4.jpeg",
+    image: "/images/NEW_GD_3.jpeg",
     href: "#",
   },
   {
     title: "Meat Masala Powder Packaging",
     description:
       "Bold and eye-catching spice packaging designed to emphasize rich flavors while standing out on retail shelves.",
-    image: "/images/GD-5.jpeg",
-    href: "#",
-  },
-  {
-    title: "Choco Milk Cream Packaging",
-    description:
-      "Premium chocolate milk cream packaging featuring rich colors and modern branding for an irresistible product presentation.",
-    image: "/images/GD-3.jpeg",
+    image: "/images/NEW_GD_4.jpeg",
     href: "#",
   },
   {
     title: "Banana Chips Packaging",
     description:
       "Creative snack packaging designed to reflect freshness, crunch, and quality while attracting customers at first glance.",
-    image: "/images/GD-6.jpeg",
+    image: "/images/NEW_GD_5.jpeg",
     href: "#",
   },
   {
     title: "Premium Raisin Packaging",
     description:
       "Sophisticated packaging concept developed to showcase premium raisins with a clean, elegant, and trustworthy visual identity.",
-    image: "/images/GD-7.jpeg",
+    image: "/images/NEW_GD_6.jpeg",
     href: "#",
   },
   {
     title: "Roasted Peanuts Packaging",
     description:
       "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
-    image: "/images/GD-8.jpeg",
+    image: "/images/NEW_GD_7.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_8.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_9.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_10.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_11.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_12.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_13.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_14.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_15.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_16.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_17.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_18.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_19.jpeg",
+    href: "#",
+  },
+  {
+    title: "Roasted Peanuts Packaging",
+    description:
+      "Modern packaging designed for roasted peanuts with bold visuals that communicate freshness, flavor, and quality.",
+    image: "/images/NEW_GD_20.jpeg",
     href: "#",
   },
   {
@@ -104,6 +188,20 @@ const projects = [
     description:
       "A distinctive and modern logo designed to represent innovation, growth, and a strong, recognizable brand presence.",
     image: "/images/LOGO-3.jpeg",
+    href: "#",
+  },
+  {
+    title: "Grouthre Logo",
+    description:
+      "A distinctive and modern logo designed to represent innovation, growth, and a strong, recognizable brand presence.",
+    image: "/images/GD-5.jpeg",
+    href: "#",
+  },
+  {
+    title: "Grouthre Logo",
+    description:
+      "A distinctive and modern logo designed to represent innovation, growth, and a strong, recognizable brand presence.",
+    image: "/images/GD-6.jpeg",
     href: "#",
   },
 ];
@@ -407,7 +505,7 @@ export default function Home() {
             </div>
           </Link>
 
-          <CardContent className="space-y-2 p-6">
+          {/* <CardContent className="space-y-2 p-6">
             <h3 className="text-xl font-semibold tracking-tight">
               {project.title}
             </h3>
@@ -415,7 +513,7 @@ export default function Home() {
             <p className="text-sm leading-relaxed text-muted-foreground">
               {project.description}
             </p>
-          </CardContent>
+          </CardContent> */}
         </Card>
       ))}
     </div>
